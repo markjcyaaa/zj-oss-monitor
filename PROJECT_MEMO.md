@@ -82,3 +82,13 @@ python -m src.zjoss.cli serve             # http://127.0.0.1:8000
 ## 环境
 Python 3.14.3 / Node v25.0.0；依赖 httpx tenacity duckdb pandas pydantic fastapi uvicorn pyyaml pytest
 PowerShell 5：`||` 会被当管道，写脚本文件；`mkdir` 多参数用 New-Item；curl 用 curl.exe
+
+## 2026-12-01 补充数据整合
+- 主库：1883 模型 = 通用基座 534 / 通用能力组件 664 / 垂直赛道 248 / 未细分 437
+- 三维度得分与整合前完全一致（tests/test_scores_unchanged.py）
+- 新增表：fact_benchmark、fact_derivative、fact_mirror；fact_gov 增加备案字段
+- 前端：总览加创空间与备案概览；主体对比加榜单三列；详情加 4 个页签；赛道按 layer 分组；24 项指标加参考项
+- 静态导出：web/public/data/2026-11-25/ + manifest.json；VITE_BASE 控制子路径；HashRouter
+- 人工改判：config/sector_manual_overrides.csv（32 个模型）
+- 待确认：Gitee alibaba 400 条是否归入阿里云；详见 reports/integration_2026-11-25.md
+
