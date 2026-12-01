@@ -1,0 +1,8 @@
+metric_no,entity_id,sector_id,value,unit,source_name,source_url,as_of
+14,alibaba_qwen,,1,款,种子清单备案号 ZheJiang-TongYiQianWen-20230901,config/zj_ai_entity_seeds.csv,2026-11-25
+14,antgroup,,1,款,种子清单备案号 Zhejiang-AntGLM-20231019,config/zj_ai_entity_seeds.csv,2026-11-25
+14,manycore,,1,款,种子清单备案号 ZheJiang-KongJianZhiNeng-202604130082,config/zj_ai_entity_seeds.csv,2026-11-25
+14,zhejiang_lab,,1,款,种子清单备案号 ZheJiang-021KeXueJiChuMoXing-202604130083,config/zj_ai_entity_seeds.csv,2026-11-25
+14,hithink,,1,款,种子清单备案号 Zhejiang-WenCaiHithinkGPT-20231122,config/zj_ai_entity_seeds.csv,2026-11-25
+14,roban,,1,款,种子清单备案号 ZheJiang-LaoBanShiShenAIPengRen-202510100046,config/zj_ai_entity_seeds.csv,2026-11-25
+14,deepseek,,0,款,种子清单注明备案主体但未附备案号，待人工补,config/zj_ai_entity_seeds.csv,2026-11-25

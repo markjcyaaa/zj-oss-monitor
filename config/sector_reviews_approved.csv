@@ -1,0 +1,40 @@
+entity_id,sector_id,rule_hit,is_primary,review_status,verdict_reason
+alibaba_qwen,aero_lowalt,short:uav,true,rejected,视频单目标跟踪通用模型仅用无人机数据训练
+alibaba_qwen,auto_marine,short:autonomous-driving,true,confirmed,Qwen-Drive 为自动驾驶模型
+alibaba_qwen,auto_marine,tag:autonomous-driving,true,confirmed,Qwen-Drive 为自动驾驶模型
+alibaba_qwen,biomed,short:medical,true,confirmed,医疗文本检索模型
+alibaba_qwen,textile_home,"readme:garment,virtual try-on",true,confirmed,虚拟试衣模型
+alibaba_qwen,textile_home,short:indoor-layout,true,confirmed,室内布局估计属智能家居空间智能
+alibaba_qwen,textile_home,short:virtual-try-on,true,confirmed,虚拟试衣模型
+alibaba_qwen,visual_iot,short:ocr,true,confirmed,OCR 属视觉智能
+alibaba_qwen,visual_iot,short:VL,true,confirmed,视觉语言模型
+alibaba_qwen,visual_iot,short:OCR,true,confirmed,OCR 属视觉智能
+alibaba_qwen,visual_iot,short:detection,true,confirmed,目标检测属视觉智能
+alibaba_qwen,visual_iot,short:VLM,true,confirmed,视觉语言模型
+alibaba_qwen,visual_iot,short:Detection,true,confirmed,视觉检测
+alibaba_qwen,visual_iot,tag:image-segmentation,true,confirmed,图像分割属视觉智能
+antgroup,visual_iot,short:VL,true,confirmed,视觉语言模型
+antgroup,visual_iot,short:ocr,true,confirmed,OCR 属视觉智能
+antgroup,visual_iot,short:detection,true,confirmed,视觉检测
+deepseek,visual_iot,short:OCR,true,confirmed,DeepSeek-OCR 属视觉智能
+deepseek,visual_iot,short:vl,true,confirmed,视觉语言模型
+manycore,textile_home,short:SpatialGen,true,confirmed,SpatialGen 为 3D 场景生成对应全屋智能与空间布局
+manycore,textile_home,short:SpatialLM,true,confirmed,SpatialLM 为 3D 空间理解对应空间智能设计
+unitree,robotics,tag:robotics,true,confirmed,UnifoLM 系列为具身智能机器人模型
+westlake,biomed,tag:biology,true,confirmed,蛋白质结构与功能模型属生物医药
+zhejiang_lab,aero_lowalt,short:GeoGPT,true,confirmed,GeoGPT 地球科学大模型属该赛道地球科学范围
+zju,auto_marine,short:marine,true,confirmed,海洋模型属海洋经济
+zju,auto_marine,short:ocean,true,confirmed,OceanGPT 海洋大模型属海洋经济
+zju,auto_marine,short:Ocean,true,confirmed,海洋检索工具属海洋经济
+zju,biomed,"readme:clinical,protein",true,confirmed,生物医学文本模型
+zju,biomed,short:protein,true,confirmed,蛋白质模型
+zju,biomed,short:molecular,true,confirmed,分子生成模型
+zju,biomed,tag:biology,true,confirmed,生物序列模型
+zju,robotics,tag:robotics,true,confirmed,LabVLA 为实验室机器人视觉语言动作模型
+zju,visual_iot,short:yolo,true,confirmed,Ocean-yolo 属目标检测
+zju,visual_iot,tag:object-detection,true,confirmed,Ocean-yolo 属目标检测
+alibaba_qwen,aero_lowalt,short:UAV,false,confirmed,反无人机检测与低空安防相关作为副赛道
+antgroup,biomed,"readme:clinical,healthcare",false,confirmed,LingSante 医疗大模型作为副赛道
+unitree,visual_iot,short:VLM,false,confirmed,UnifoLM-VLM 同时是视觉语言模型作为副赛道
+zju,auto_marine,short:Ocean,false,confirmed,Ocean-yolo 同时属海洋经济作为副赛道
+zju,biomed,tag:biology,false,confirmed,通用基座模型同时用于生物序列任务作为副赛道

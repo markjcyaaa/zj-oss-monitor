@@ -1,0 +1,33 @@
+canonical_id,sector_id,layer,review_status,reason
+antgroup:ling-3.0-tiny-base,general_foundation,foundation,confirmed,用户确认改判通用基座
+antgroup:ling-3.0-tiny-base-30t,general_foundation,foundation,confirmed,用户确认改判通用基座
+antgroup:ling-3.0-tiny-base-midtrain,general_foundation,foundation,confirmed,用户确认改判通用基座
+unitree:unifolm-er-1,robotics,vertical,confirmed,具身智能与机器人，归工业母机与机器人赛道
+unitree:unifolm-er-flow,robotics,vertical,confirmed,具身智能与机器人，归工业母机与机器人赛道
+zju:oceangpt-14b-v0.1,auto_marine,vertical,confirmed,海洋科学模型，归新能源汽车与船舶海工赛道
+zju:oceangpt-7b-v0.2,auto_marine,vertical,confirmed,海洋科学模型，归新能源汽车与船舶海工赛道
+zju:oceangpt-basic-30b-oceanpile-sci,auto_marine,vertical,confirmed,海洋科学模型，归新能源汽车与船舶海工赛道
+zju:oceangpt-o-8b-oceanpile-sci,auto_marine,vertical,confirmed,海洋科学模型，归新能源汽车与船舶海工赛道
+zju:oceangpt-o-8b-oceanpile-sonar,auto_marine,vertical,confirmed,海洋科学模型，归新能源汽车与船舶海工赛道
+antgroup:zoomgain-4b,midstream_vision,midstream,confirmed,用户确认归视觉感知
+antgroup:zoomgain-9b,midstream_vision,midstream,confirmed,用户确认归视觉感知
+antgroup:argenseg-8b,midstream_vision,midstream,confirmed,用户确认归视觉感知
+alibaba_qwen:ui-s1-7b,midstream_code,midstream,confirmed,GUI 智能体，归代码与智能体工具
+alibaba_qwen:websailor-3b,midstream_code,midstream,confirmed,Web 智能体，归代码与智能体工具
+antgroup:gui-g2-3b,midstream_code,midstream,confirmed,GUI 智能体，归代码与智能体工具
+antgroup:gui-g2-7b,midstream_code,midstream,confirmed,GUI 智能体，归代码与智能体工具
+antgroup:v2p-7b,midstream_code,midstream,confirmed,用户确认归 Agent/工具组件
+zju:datamind-14b,unclassified,unclassified,confirmed,数据分析组件，现有 midstream 无对应子类，暂留未细分
+zju:datamind-7b,unclassified,unclassified,confirmed,数据分析组件，现有 midstream 无对应子类，暂留未细分
+zju:dataprm-dabstep,unclassified,unclassified,confirmed,过程奖励/数据分析组件，现有 midstream 无对应子类，暂留未细分
+zju:dataprm-scienceagentbench,unclassified,unclassified,confirmed,过程奖励/数据分析组件，现有 midstream 无对应子类，暂留未细分
+zju:lightthinker-llama,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:lightthinker-plus-llama,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:lightthinker-plus-qwen,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:lightthinker-plus-qwen3-30b-a3b,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:lightthinker-qwen,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:knowself-gemma2-2b-webshop,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:knowself-llama3.1-8b-webshop,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:qwen2.5-9b-instruct-cbm-cd,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:qwen2.5-9b-instruct-cbm-rd,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分
+zju:worfgen-7b-qwen,unclassified,unclassified,confirmed,论文实验微调模型，保持未细分

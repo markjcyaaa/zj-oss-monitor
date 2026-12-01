@@ -1,0 +1,33 @@
+entity_name,platform,account_id,status,verdict_reason,verified_by,verified_at
+阿里云(达摩院/通义),modelscope,Qwen,verified,通义官方账号,人工确认,2026-11-26
+阿里云(达摩院/通义),modelscope,damo,verified,达摩院官方账号,人工确认,2026-11-26
+阿里云(达摩院/通义),modelscope,iic,verified,通义实验室官方账号,人工确认,2026-11-26
+阿里云(达摩院/通义),huggingface,Qwen,verified,主页链到 qwen.ai 与 github.com/QwenLM,人工确认,2026-11-26
+阿里云(达摩院/通义),github,QwenLM,verified,组织主页 Blog 为 qwen.ai,人工确认,2026-11-26
+阿里云(达摩院/通义),github,modelscope,verified,魔搭平台官方号由阿里运营,人工确认,2026-11-26
+深度求索(DeepSeek),modelscope,deepseek-ai,verified,官方账号,人工确认,2026-11-26
+深度求索(DeepSeek),huggingface,deepseek-ai,verified,主页链到 deepseek.com,人工确认,2026-11-26
+深度求索(DeepSeek),github,deepseek-ai,verified,Blog 为 deepseek.com,人工确认,2026-11-26
+蚂蚁集团(含百灵/医疗),modelscope,inclusionAI,verified,官方账号,人工确认,2026-11-26
+蚂蚁集团(含百灵/医疗),modelscope,MedAIBase,verified,百灵医疗专用号,人工确认,2026-11-26
+蚂蚁集团(含百灵/医疗),huggingface,inclusionAI,verified,主页链到 github.com/inclusionAI,人工确认,2026-11-26
+蚂蚁集团(含百灵/医疗),github,inclusionAI,verified,Blog 为 inclusion-ai.org 且简介写明 Ant Group,人工确认,2026-11-26
+群核科技(酷家乐),modelscope,manycore-research,verified,官方账号,人工确认,2026-11-26
+群核科技(酷家乐),huggingface,manycore-research,verified,主页链到 manycoretech.com,人工确认,2026-11-26
+群核科技(酷家乐),github,manycore-research,verified,Blog 为 manycoretech.com,人工确认,2026-11-26
+之江实验室,modelscope,GeoGPT,verified,官方账号,人工确认,2026-11-26
+之江实验室,huggingface,GeoGPT-Research-Project,verified,主页链到 geogpt.zero2x.org,人工确认,2026-11-26
+之江实验室,github,GeoGPT-Research-Project,verified,Blog 为 geogpt.zero2x.org,人工确认,2026-11-26
+宇树科技(Unitree),huggingface,unitreerobotics,verified,主页链到 unitree.com,人工确认,2026-11-26
+宇树科技(Unitree),github,unitreerobotics,verified,Blog 为 unitree.com,人工确认,2026-11-26
+云深处科技(DEEP Robotics),huggingface,deeproboticslab,verified,主页链到 developer.deeprobotics.cn,人工确认,2026-11-26
+云深处科技(DEEP Robotics),github,DeepRoboticsLab,verified,Blog 为 deeprobotics.cn,人工确认,2026-11-26
+西湖大学(原发杰团队等),huggingface,westlake-repl,verified,主页链到 github.com/westlake-repl,人工确认,2026-11-26
+西湖大学(原发杰团队等),github,westlake-repl,verified,与同名 HF 账号互相指向,人工确认,2026-11-26
+浙江大学(ZJUNLP/REAL等),modelscope,zjunlp,verified,官方账号,人工确认,2026-11-26
+浙江大学(ZJUNLP/REAL等),huggingface,zjunlp,verified,主页链到 zjukg.org,人工确认,2026-11-26
+浙江大学(ZJUNLP/REAL等),github,zjunlp,verified,Blog 为 zjunlp.org 且简介写明 Zhejiang University,人工确认,2026-11-26
+浙江大学(ZJUNLP/REAL等),github,ZJU-LLMs,verified,简介写明浙大数据库团队,人工确认,2026-11-26
+同花顺,github,Hithink-Research,verified,Blog 为同花顺新加坡站 hithink.sg,人工确认,2026-11-26
+海康威视,github,hikvision,invalid,个人账号主页为空无任何指向官网的链接,人工确认,2026-11-26
+大华股份,github,DahuaTech,invalid,个人账号主页为空无任何指向官网的链接,人工确认,2026-11-26

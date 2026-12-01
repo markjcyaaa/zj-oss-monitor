@@ -1,0 +1,17 @@
+﻿主体名称,备案/政务依据,所属4大万亿产业群,所属15+1特色集群(2026调优版),ModelScope_ID,HuggingFace_ID,GitHub_ID,监测池类型,代表开源/备案资产
+阿里云(达摩院/通义),网信办备案: ZheJiang-TongYiQianWen-20230901,新一代信息技术,人工智能 / 高端软件,Qwen; damo; iic,Qwen,QwenLM; modelscope,开源直测池,Qwen系列、Qwen-VL、FunASR、MGeo
+深度求索(DeepSeek),网信办备案主体(杭州深度求索),新一代信息技术,人工智能 / 高端软件,deepseek-ai,deepseek-ai,deepseek-ai,开源直测池,DeepSeek-R1/V3/V4、FlashMLA、DeepEP
+蚂蚁集团(含百灵/医疗),网信办备案: Zhejiang-AntGLM-20231019,新一代信息技术 / 现代消费与健康,人工智能 / 生物医药与医疗器械,inclusionAI; MedAIBase,inclusionAI,inclusionAI,开源直测池,Ling-3.2-air(百灵MoE)、AntAngelMed
+群核科技(酷家乐),网信办备案: ZheJiang-KongJianZhiNeng-202604130082,现代消费与健康 / 高端装备,现代家居与智能家电 / 工业母机与机器人,manycore-research,manycore-research,manycore-research,开源直测池,SpatialLM 1.5、SpatialGen-1.0(3D空间认知)
+之江实验室,网信办备案: ZheJiang-021KeXueJiChuMoXing-202604130083,高端装备 / 新一代信息技术,低空经济与商业航天(2026新增) / 人工智能,GeoGPT,GeoGPT-Research-Project,GeoGPT-Research-Project,开源直测池,021科学基础模型、GeoGPT地球科学大模型
+宇树科技(Unitree),2026国家先进制造业集群(杭甬绍台机器人),高端装备,工业母机与机器人,,unitreerobotics,unitreerobotics,开源直测池,unitree_rl_lab、LeRobot具身数据集(205个)
+云深处科技(DEEP Robotics),2026国家先进制造业集群(杭甬绍台机器人),高端装备,工业母机与机器人,,deeproboticslab,DeepRoboticsLab,开源直测池,simready-assets仿真资产、四足运动控制
+西湖大学(原发杰团队等),新型研究型大学重点实验室,现代消费与健康,生物医药与医疗器械,,westlake-repl,westlake-repl,开源直测池,SaProt(总下载超200万)、ProTrek、Evolla-10B蛋白质模型
+浙江大学(ZJUNLP/REAL等),高校重点实验室及衍生团队,新一代信息技术 / 高端装备,高端船舶与海工装备 / 人工智能,zjunlp,zjunlp,zjunlp; ZJU-LLMs,开源直测池,OceanGPT(沧渊海洋大模型)、IterSynth、KnowLM
+同花顺,网信办备案: Zhejiang-WenCaiHithinkGPT-20231122,新一代信息技术,高端软件,,,Hithink-Research,开源直测池(弱活跃),问财HithinkGPT大模型
+海康威视,智能物联链主企业 / 2026揭榜挂帅场景,新一代信息技术,智能物联(视觉智能),,,hikvision,政务外挂对比池(闭源主导),观澜大模型、煤质快检视觉装备
+大华股份,智能物联链主企业,新一代信息技术,智能物联(视觉智能),,,DahuaTech,政务外挂对比池(闭源主导),大华星汉大模型(城市治理与工业视觉)
+吉利控股 / 时空道宇,新能源汽车链主 / 2026商业航天龙头点名,高端装备,新能源汽车及零部件 / 低空经济与商业航天,,,,政务外挂对比池(闭源主导),吉利星睿大模型、太空智能计算
+中控技术,流程工业链主企业(宁波镇海化工落地),绿色石化与新材料,绿色石化 / 高端新材料,,,,政务外挂对比池(闭源主导),流程工业时序大模型TPT
+老板电器,网信办备案: ZheJiang-LaoBanShiShenAIPengRen-202510100046,现代消费与健康,现代家居与智能家电,,,,政务外挂对比池(闭源主导),老板食神AI烹饪大模型
+太平鸟 / 绍兴印染集群企业,2026省AI+制造实施方案点名 / 揭榜挂帅入围,现代消费与健康,现代纺织与服装,,,,政务外挂对比池(闭源主导),AI虚拟试衣、面料排料优化与印染工况监控

@@ -1,0 +1,163 @@
+# ============================================================
+# 浙江开源监控 · 全局配置（所有阈值集中在这里，代码不写死）
+# spec: ZJ_OSS_Monitor_SPEC_v1.1.md
+# ============================================================
+
+snapshot:
+  id: "2026-11-25"
+  ref_ts: "2026-11-25T23:59:59+08:00"
+  seed_version: "seeds-2026-11-25"
+
+# 监测范围：open_only = 仅开源直测池（纯开源生态监测版）；all = 含政务外挂对比池
+scope: open_only
+
+user_agent_note: "academic research on regional OSS ecosystems; contact-email-placeholder@example.org"
+
+rate_limits:            # 初值保守，以 Phase 0 探测结果覆盖
+  modelscope_qps: 1.0   # 探测后调整
+  huggingface_qps: 0.5
+  github_qps: 0.2       # 匿名 60/h，偏低；带 Token 后调整
+  opendigger_qps: 2.0
+  http_timeout_s: 20
+  max_retries: 4
+
+collect:
+  repo_star_min: 50          # Star 低于此值只留基础信息（12 节人工可改）
+  derivative_top_n: 30       # HF 下载量前 N 基座统计衍生模型（12 节人工可改）
+  readme_max_chars: 20000    # README 保存上限
+  gap_supply_density: 0.05   # 供给缺口阈值（12 节人工可改）
+
+# ---- 7.1 适用范围 ----
+is_llm_tasks:               # is_llm_type=true 的任务类型（语言类 + 图文类）
+  - text-generation
+  - image-text-to-text
+
+modality_mapping:           # 模态八分类：pipeline_tag/tags 关键词 → modality
+  text: [text-generation, fill-mask, text2text-generation, conversational, question-answering, translation, summarization]
+  image_text_understanding: [image-text-to-text, visual-question-answering, document-question-answering, image-to-text]
+  image_video_generation: [text-to-image, image-to-image, text-to-video, image-to-video, unconditional-image-generation, video-generation]
+  audio: [text-to-speech, text-to-audio, automatic-speech-recognition, audio-classification, audio-to-audio, voice-activity-detection]
+  spatial_3d: [text-to-3d, image-to-3d, depth-estimation, point-cloud]
+  robotics: [robotics, reinforcement-learning]
+  bio_science: [biology, protein-filling, chemistry, tabular-classification]
+  time_series_table: [time-series-forecasting, tabular-regression, tabular-classification, graph-ml, time-series-classification]
+
+# ---- 变体识别（6.2）----
+variant_suffixes: [GGUF, AWQ, GPTQ, INT4, INT8, FP8, FP4, 4bit, 8bit, bnb, mlx, EXL2, MLX]
+
+# ---- 资产分项词表（7.1，README 前 3000 字符匹配）----
+backend_words:              # 部署后端，backends_final 封顶 3
+  vLLM: "\\bvllm\\b"
+  SGLang: "\\bsglang\\b"
+  Ollama: "\\bollama\\b"
+  TGI: "\\b(text[- ]generation[- ]inference|\\btgi\\b)"
+  LMDeploy: "\\blmdeploy\\b"
+  TensorRT: "\\btensorrt[- ]llm\\b"
+  MindIE: "\\bmindie\\b"
+  MLX: "\\bmlx\\b"
+
+chip_words:                 # 国产芯片适配
+  - "\\b(ascend|昇腾|cann)\\b"
+  - "\\b(cambricon|寒武纪|\\bmlu\\b)\\b"
+  - "\\b(t[- ]?head|平头哥|玄铁|\\bth1520\\b)\\b"
+  - "\\b(hygon|海光|\\bdcu\\b)\\b"
+  - "\\b(moore[- ]threads|摩尔线程|\\bmusa\\b)\\b"
+  - "\\b(enflame|燧原|\\bgcu\\b)\\b"
+  - "\\b(iluvatar|天数智芯|\\bbi[- ]?150\\b)\\b"
+  - "\\b(kunlun|昆仑芯)\\b"
+  - "\\b(metaspring|紫霄)\\b"
+
+tool_calling_words:         # 指标 24：函数调用 / MCP
+  - "\\bfunction[- ]?calling\\b"
+  - "\\btool[- ]?calls?\\b"
+  - "\\bmcp\\b(model context protocol)?\\b"
+  - "\\b工具调用\\b"
+
+code_link_words:            # 指标 17：README 指向 GitHub 仓库的链接（github.com/{verified_org}/…）
+  - "github\\.com"
+
+# ---- 仓库工具类别（5.4，只看仓库名/topics/描述）----
+tool_category_keywords:
+  eval: ["\\beval\\b", "\\bevaluation\\b", "\\bbenchmark\\b", "\\bevals?cope\\b", "\\bopencompass\\b", "\\blm[- ]eval\\b", "评测"]
+  train: ["\\b(train|finetun|fine[- ]tun|peft|lora|sft|rlhf|deepspeed|megatron|swift)\\b", "微调", "训练"]
+  deploy: ["\\b(deploy|inference|serving|vllm|sglang|ollama|quantiz|\\bllm[- ]?compressor\\b)\\b", "部署", "推理"]
+  agent: ["\\b(agents?\\b|multi[- ]agent|agentscope|spring[- ]?ai[- ]alibaba)\\b", "智能体"]
+
+# ---- 指标 6：开发者级 OpenRank 阈值 ----
+top_developer_openrank_threshold: 50   # P0-9 若查明无该数据则为缺失
+
+# ---- 6.3 赛道分类参数 ----
+sector_rules:
+  structured_tag_confidence: 0.9
+  short_regex_confidence: 0.7
+  readme_regex_confidence: 0.4
+  readme_match_min_hits: 2      # README 至少命中两个不同的词
+  readme_window_chars: 3000
+
+# ---- 6.4 赛道分层 ----
+# vertical 之外的类目：通用基座、通用能力组件、未细分
+sector_layers:
+  foundation: [general_foundation]
+  unclassified: [unclassified]
+  midstream:
+    midstream_speech:
+      display_name: 语音与音频处理
+    midstream_image_video:
+      display_name: 图像/视频生成与编辑
+    midstream_embedding:
+      display_name: 向量检索与重排
+    midstream_code:
+      display_name: 代码与智能体工具
+    midstream_multilingual:
+      display_name: 多语言/翻译
+    midstream_vision:
+      display_name: 视觉感知
+      pipeline_tags:
+        - object-detection
+        - image-segmentation
+        - video-object-segmentation
+        - video-single-object-tracking
+        - image-classification
+        - face-recognition
+        - face-liveness
+        - face-2d-keypoints
+        - image-keypoint-detection
+        - depth-estimation
+        - video-depth-estimation
+        - image-feature-extraction
+        - visual-grounding
+        - action-recognition
+        - pose-estimation
+        - document-segmentation
+        - product-segmentation
+        - image-quality-assessment-mos
+    midstream_text:
+      display_name: 文本理解
+      pipeline_tags:
+        - named-entity-recognition
+        - fill-mask
+        - text-classification
+        - token-classification
+        - zero-shot-classification
+        - nli
+        - word-segmentation
+        - part-of-speech
+        - relation-extraction
+        - extractive-summarization
+        - text-error-correction
+        - question-answering
+        - table-question-answering
+        - faq-question-answering
+        - siamese-uie
+
+# ---- 8.1 样本保护 ----
+sample_protection:
+  share_min_denominator: 3      # 占比类分母少于 3 → 缺失
+  rank_min_entities: 5          # 名次类参比主体少于 5 → 照算但备注
+
+# ---- 7.3 维度得分 ----
+dimension_weights:              # 默认相等
+  产业链自主可控: 1.0
+  技术创新能力: 1.0
+  创新生态成熟度: 1.0
+min_metrics_per_dim: 3          # 可用指标少于 3 → 维度得分 NULL

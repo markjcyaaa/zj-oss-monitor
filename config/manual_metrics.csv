@@ -1,0 +1,6 @@
+metric_no,entity_id,value,basis,filled_by,filled_at
+# 填写说明：metric_no 只能是 1（开源框架数）、2（原创架构数）、8（语言能力榜单）、9（推理能力榜单）、11（生成能力榜单）
+# entity_id 用主体短名：alibaba_qwen / deepseek / antgroup / manycore / zhejiang_lab / unitree / deeprobotics / westlake / zju / hithink / hikvision / dahua / geely / supcon / roban / peacebird
+# value 为数值（框架/架构为个数；榜单成绩按统一口径的分数，bases 里写明榜单名与口径）
+# basis 必填，写明依据（如"MMLU 5-shot 88.5，官方技术报告 2026-09"）
+# filled_by 填填写人，filled_at 填日期

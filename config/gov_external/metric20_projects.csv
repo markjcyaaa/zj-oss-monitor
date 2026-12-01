@@ -1,0 +1,3 @@
+metric_no,entity_id,sector_id,value,unit,source_name,source_url,as_of
+20,hikvision,,1,项,种子清单：智能物联链主企业 / 2026揭榜挂帅场景,config/zj_ai_entity_seeds.csv,2026-11-25
+20,peacebird,,1,项,种子清单：2026省AI+制造实施方案点名 / 揭榜挂帅入围,config/zj_ai_entity_seeds.csv,2026-11-25

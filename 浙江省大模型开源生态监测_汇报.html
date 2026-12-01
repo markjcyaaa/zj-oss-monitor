@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浙江省大模型开源生态监测 · 项目进展汇报</title>
+<style>
+  :root{
+    --bg:#F6F7F9; --surface:#FFFFFF; --subtle:#F0F2F5;
+    --border:#E4E7EC; --line:#C9CFD8;
+    --t1:#1B2330; --t2:#556070; --t3:#636D7D;
+    --accent:#1F4E8C; --accent-bg:#EAF1FA;
+    --warn-fg:#7A4F00; --warn-bg:#FFF4D6;
+    --danger-fg:#9B2C2C; --danger-bg:#FDECEC;
+    --ok-fg:#1E6B4A; --ok-bg:#E6F4EC;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--t1);
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Segoe UI",sans-serif;
+    font-size:14px; line-height:1.7;
+  }
+  .page{max-width:1000px; margin:0 auto; padding:32px 24px 64px}
+  header{border-bottom:2px solid var(--accent); padding-bottom:16px; margin-bottom:28px}
+  h1{margin:0 0 8px; font-size:26px; font-weight:600; letter-spacing:.3px}
+  .meta{color:var(--t3); font-size:12px}
+  .meta span{margin-right:16px}
+  h2{font-size:17px; font-weight:600; margin:36px 0 12px; padding-left:10px;
+     border-left:3px solid var(--accent); line-height:1.3}
+  h3{font-size:14px; font-weight:600; margin:20px 0 8px; color:var(--t2)}
+  p{margin:8px 0}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:6px;
+        padding:18px 20px; margin-bottom:16px}
+  .lead{background:var(--accent-bg); border:1px solid #C9DAF0; border-radius:6px;
+        padding:16px 20px; margin-bottom:8px}
+  .lead .tag{display:inline-block; font-size:12px; color:var(--accent); font-weight:600;
+             margin-bottom:4px}
+  .kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0}
+  .kpi div{background:var(--surface); border:1px solid var(--border); border-radius:6px;
+           padding:14px 16px}
+  .kpi .num{font-size:26px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1.2}
+  .kpi .lbl{font-size:12px; color:var(--t3); margin-top:4px}
+  table{width:100%; border-collapse:collapse; background:var(--surface);
+        border:1px solid var(--border); font-size:13px}
+  th,td{padding:7px 10px; border-bottom:1px solid var(--border); text-align:left; vertical-align:top}
+  th{background:var(--subtle); font-weight:600; font-size:12px; color:var(--t2); white-space:nowrap}
+  td.n,th.n{text-align:right; font-variant-numeric:tabular-nums}
+  tr:last-child td{border-bottom:none}
+  .muted{color:var(--t3)}
+  .small{font-size:12px; color:var(--t3); line-height:1.6}
+  .pill{display:inline-block; padding:1px 6px; border-radius:4px; font-size:11px;
+        white-space:nowrap; line-height:1.5}
+  .pill.warn{background:var(--warn-bg); color:var(--warn-fg)}
+  .pill.danger{background:var(--danger-bg); color:var(--danger-fg)}
+  .pill.ok{background:var(--ok-bg); color:var(--ok-fg)}
+  .pill.info{background:var(--accent-bg); color:var(--accent)}
+  .pill.plain{border:1px solid var(--line); color:var(--t2)}
+
+  /* 条形图 */
+  .bars{margin:8px 0 4px}
+  .bar-row{display:grid; grid-template-columns:170px 1fr 132px; gap:10px;
+           align-items:center; padding:3px 0}
+  .bar-row .name{font-size:13px; text-align:right; color:var(--t2)}
+  .track{background:var(--subtle); border-radius:2px; height:16px; position:relative}
+  .fill{height:16px; border-radius:2px; background:var(--accent); min-width:2px}
+  .fill.vertical{background:#3F74B5}
+  .fill.gap{background:#8A3A88}
+  .bar-row .val{font-size:12px; font-variant-numeric:tabular-nums; color:var(--t1)}
+  .bar-row .val em{font-style:normal; color:var(--t3)}
+
+  /* 指标方格 */
+  .grid24{display:grid; grid-template-columns:repeat(12,1fr); gap:6px; margin:10px 0 6px}
+  .cell{border:1px solid var(--border); border-radius:3px; padding:5px 4px; text-align:center;
+        font-size:11px; background:var(--surface)}
+  .cell b{display:block; font-size:12px; font-variant-numeric:tabular-nums}
+  .cell.has{background:var(--accent-bg); border-color:#C9DAF0; color:var(--accent)}
+  .cell.ext{background:var(--ok-bg); border-color:#CBE6D8; color:var(--ok-fg)}
+  .cell.none{background:var(--subtle); color:var(--t3)}
+  .legend{font-size:11px; color:var(--t3); margin-top:6px}
+  .legend i{display:inline-block; width:10px; height:10px; border-radius:2px;
+            margin:0 4px 0 12px; vertical-align:-1px}
+  .legend i.l1{background:var(--accent-bg); border:1px solid #C9DAF0}
+  .legend i.l2{background:var(--ok-bg); border:1px solid #CBE6D8}
+  .legend i.l3{background:var(--subtle); border:1px solid var(--border)}
+
+  ol.plain{padding-left:20px; margin:8px 0}
+  ol.plain li{margin:6px 0}
+  .ask{background:var(--surface); border:1px solid var(--border);
+       border-left:3px solid #8A3A88; border-radius:6px; padding:14px 18px; margin-bottom:12px}
+  .ask .q{font-weight:600; margin-bottom:4px}
+  footer{margin-top:40px; padding-top:14px; border-top:1px solid var(--border);
+         font-size:12px; color:var(--t3)}
+
+  @media (max-width:760px){
+    .kpi{grid-template-columns:repeat(2,1fr)}
+    .bar-row{grid-template-columns:110px 1fr 100px}
+    .grid24{grid-template-columns:repeat(6,1fr)}
+  }
+  @media print{
+    body{background:#fff; font-size:11.5pt; line-height:1.6}
+    .page{max-width:none; padding:0}
+    h2{page-break-after:avoid}
+    .card,.kpi div,.ask{break-inside:avoid}
+    table{break-inside:auto; font-size:9.5pt}
+    tr{break-inside:avoid}
+    .fill{print-color-adjust:exact; -webkit-print-color-adjust:exact}
+    .pill,.cell,.kpi div{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+    footer{page-break-before:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>浙江省大模型开源生态监测 · 项目进展汇报</h1>
+  <div class="meta">
+    <span>观察断面：2026 年 11 月 25 日</span>
+    <span>汇报日期：2026 年 11 月 30 日</span>
+    <span>数据范围：10 家开源直测主体（纯开源生态监测）</span>
+  </div>
+</header>
+
+<div class="lead">
+  <div class="tag">一句话结论</div>
+  首期监测已跑通。浙江 10 家主体的开源模型集中在通用基座与视觉智能两类，
+  五个政策点名的垂直赛道开源供给密度均低于 5% 的缺口阈值，低空经济与商业航天仅 3 个模型、样本不足。
+  24 项指标中，15 项可由公开开源数据测算并纳入得分，其余 9 项列为研究边界外。
+</div>
+
+<h2>一、口头汇报稿</h2>
+<div class="card">
+  <p><strong>① 已完成什么。</strong>按课题方案完成首期断面监测。以 2026 年 11 月 25 日为观察时点，
+  覆盖 10 家经核验的开源活跃主体，采集魔搭、Hugging Face、GitHub 三个公开开源平台上的模型、数据集与代码仓库信息，
+  全部账号经人工核验。</p>
+
+  <p><strong>② 核心数据发现。</strong>识别去重模型 1883 个、数据集 508 个、代码仓库 521 个。
+  通用基座 521 个占 27.7%，视觉智能 198 个占 10.5%，两类合计近四成。
+  垂直赛道明显偏薄：生物医药 18 个、汽车船舶 16 个、机器人 9 个、纺织家居 6 个、低空经济 3 个，
+  五者供给密度在 0.2% 到 1.0% 之间，均低于 5% 的缺口阈值。
+  24 项指标中可直接测算 5 项、代理口径 10 项，共 15 项纳入本期监测；其余 9 项列为研究边界外，不计分。</p>
+
+  <p><strong>③ 不足与下一步。</strong>不足有二：模型能力类三项指标（语言、推理、生成）开源数据测不到，
+  需人工导入公开榜单；算力资源与应用企业数依赖非公开政务数据，本期不纳入统计。
+  下一步先补齐人工填报，并建立按月复跑的机制以形成时间序列。</p>
+</div>
+
+<h2>二、核心数据速览</h2>
+
+<div class="kpi">
+  <div><div class="num">1883</div><div class="lbl">开源模型（去重，不含量化变体）</div></div>
+  <div><div class="num">508</div><div class="lbl">开源数据集（去重）</div></div>
+  <div><div class="num">521</div><div class="lbl">开源代码仓库</div></div>
+  <div><div class="num">10</div><div class="lbl">开源直测主体</div></div>
+</div>
+
+<table>
+  <thead><tr><th style="width:20%">指标项</th><th style="width:34%">当前实测结果</th><th>口径或状态说明</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>纳入主体</td>
+      <td>10 家开源直测主体</td>
+      <td class="muted">全部完成采集与账号核验；闭源商业模型不在统计范围</td>
+    </tr>
+    <tr>
+      <td>开源资产</td>
+      <td>模型 1883 个、数据集 508 个、代码仓库 521 个</td>
+      <td class="muted">均为去重口径；另有 378 个量化或格式派生版本单列，不计入模型数</td>
+    </tr>
+    <tr>
+      <td>24 项指标可测情况</td>
+      <td>15 项纳入监测：直测 5 项、代理 10 项；9 项研究边界外</td>
+      <td class="muted">边界外：人工填报 5 项、政务数据 3 项、数据源不提供 1 项，均不计分</td>
+    </tr>
+    <tr>
+      <td>垂直赛道供给</td>
+      <td>生物医药 18、汽车船舶 16、机器人 9、纺织家居 6、低空经济 3</td>
+      <td class="muted">供给密度 0.2%–1.0%，均低于 5% 阈值，判定供给缺口；同期通用基座 521 个占 27.7%</td>
+    </tr>
+    <tr>
+      <td>数据质量校验</td>
+      <td>11 项通过、0 项提示、0 项未通过</td>
+      <td class="muted">6 个派生仓库的更新时间早于创建时间属正常现象，已排除校验</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>三、主体三维度得分</h2>
+
+<p class="small">三个维度分别对应：产业链自主可控、技术创新能力、创新生态成熟度。
+括号内为实际参与计算的指标项数与该维度指标总数；可测项少于 3 项时不出分，
+避免用个别代理指标代表整体能力。得分是同一批主体范围内的相对位置，不是绝对水平。</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>主体</th><th class="n">模型</th><th class="n">数据集</th><th class="n">仓库</th>
+      <th class="n">自主可控</th><th class="n">技术创新</th><th class="n">生态成熟度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>阿里云（达摩院 / 通义）</td><td class="n">1399</td><td class="n">139</td><td class="n">119</td><td class="n">64.8 <span class="muted">(3/7)</span></td><td class="n">69.4 <span class="muted">(4/8)</span></td><td class="n">68.3 <span class="muted">(8/9)</span></td></tr>
+    <tr><td>蚂蚁集团（含百灵 / 医疗）</td><td class="n">223</td><td class="n">39</td><td class="n">87</td><td class="n">61.6 <span class="muted">(3/7)</span></td><td class="n">82.9 <span class="muted">(4/8)</span></td><td class="n">54.2 <span class="muted">(8/9)</span></td></tr>
+    <tr><td>浙江大学（ZJUNLP / REAL 等）</td><td class="n">111</td><td class="n">56</td><td class="n">122</td><td class="n">52.5 <span class="muted">(3/7)</span></td><td class="n">62.6 <span class="muted">(4/8)</span></td><td class="n">35.5 <span class="muted">(8/9)</span></td></tr>
+    <tr><td>深度求索（DeepSeek）</td><td class="n">107</td><td class="n">1</td><td class="n">47</td><td class="n">34.2 <span class="muted">(3/7)</span></td><td class="n">67.1 <span class="muted">(4/8)</span></td><td class="n">57.4 <span class="muted">(8/9)</span></td></tr>
+    <tr><td>西湖大学（原发杰团队等）</td><td class="n">18</td><td class="n">2</td><td class="n">25</td><td class="n muted">可测项不足 (2/7)</td><td class="n">46.7 <span class="muted">(4/8)</span></td><td class="n">31.8 <span class="muted">(6/9)</span></td></tr>
+    <tr><td>群核科技（酷家乐）</td><td class="n">12</td><td class="n">3</td><td class="n">14</td><td class="n">20.8 <span class="muted">(3/7)</span></td><td class="n">66.1 <span class="muted">(4/8)</span></td><td class="n">8.9 <span class="muted">(7/9)</span></td></tr>
+    <tr><td>宇树科技（Unitree）</td><td class="n">8</td><td class="n">262</td><td class="n">60</td><td class="n muted">可测项不足 (2/7)</td><td class="n">47.5 <span class="muted">(4/8)</span></td><td class="n">42.0 <span class="muted">(5/9)</span></td></tr>
+    <tr><td>之江实验室</td><td class="n">5</td><td class="n">5</td><td class="n">7</td><td class="n muted">可测项不足 (2/7)</td><td class="n">53.1 <span class="muted">(4/8)</span></td><td class="n">26.2 <span class="muted">(4/9)</span></td></tr>
+    <tr><td>云深处科技（DEEP Robotics）</td><td class="n muted">—</td><td class="n">1</td><td class="n">29</td><td class="n muted">可测项不足 (2/7)</td><td class="n muted">可测项不足 (2/8)</td><td class="n">19.2 <span class="muted">(3/9)</span></td></tr>
+    <tr><td>同花顺</td><td class="n muted">—</td><td class="n muted">—</td><td class="n">11</td><td class="n muted">可测项不足 (1/7)</td><td class="n muted">可测项不足 (2/8)</td><td class="n muted">可测项不足 (2/9)</td></tr>
+  </tbody>
+</table>
+
+<p class="small">
+  <span class="pill warn">阅读提示</span>
+  技术创新能力维度的可测项多为代理口径（模态覆盖、迭代活跃度、协议声明率、安全格式率），
+  <strong>不代表模型能力高低</strong>；模型能力本身需靠公开榜单人工填报，本期尚未完成。
+</p>
+
+<h2>四、赛道分布与供给缺口</h2>
+
+<div class="bars">
+  <div class="bar-row"><div class="name">通用基座</div>
+    <div class="track"><div class="fill" style="width:100%"></div></div>
+    <div class="val">521 个 <em>· 27.7% · 5 家</em></div></div>
+  <div class="bar-row"><div class="name">智能物联与集成电路</div>
+    <div class="track"><div class="fill" style="width:38.0%"></div></div>
+    <div class="val">198 个 <em>· 10.5% · 4 家</em></div></div>
+  <div class="bar-row"><div class="name">生物医药与医疗器械</div>
+    <div class="track"><div class="fill gap" style="width:3.5%"></div></div>
+    <div class="val">18 个 <em>· 1.0% · 3 家</em> <span class="pill warn">缺口</span></div></div>
+  <div class="bar-row"><div class="name">新能源汽车与船舶海工</div>
+    <div class="track"><div class="fill gap" style="width:3.1%"></div></div>
+    <div class="val">16 个 <em>· 0.8% · 2 家</em> <span class="pill warn">缺口</span></div></div>
+  <div class="bar-row"><div class="name">工业母机与机器人</div>
+    <div class="track"><div class="fill gap" style="width:1.7%"></div></div>
+    <div class="val">9 个 <em>· 0.5% · 2 家</em> <span class="pill warn">缺口</span></div></div>
+  <div class="bar-row"><div class="name">现代纺织服装与智能家居</div>
+    <div class="track"><div class="fill gap" style="width:1.2%"></div></div>
+    <div class="val">6 个 <em>· 0.3% · 2 家</em> <span class="pill warn">缺口</span></div></div>
+  <div class="bar-row"><div class="name">低空经济与商业航天</div>
+    <div class="track"><div class="fill gap" style="width:0.6%"></div></div>
+    <div class="val">3 个 <em>· 0.2% · 1 家</em> <span class="pill danger">样本不足</span></div></div>
+</div>
+<p class="small">条长按模型数等比例绘制（以通用基座为满格）。另有 1111 个模型（59.0%）未归入 415X 赛道，
+主要为语音识别、嵌入检索、图像生成等通用能力类，不在政策赛道口径内，或说明文档不足以判定归属。</p>
+
+<table>
+  <thead>
+    <tr><th>赛道</th><th>所属产业群</th><th class="n">主赛道模型</th><th class="n">含副赛道</th>
+    <th class="n">涉及主体</th><th class="n">供给密度</th><th class="n">宽松协议占比</th><th>判定</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>通用基座</td><td class="muted">新一代信息技术</td><td class="n">521</td><td class="n">531</td><td class="n">5</td><td class="n">27.7%</td><td class="n">60.3%</td><td>—</td></tr>
+    <tr><td>智能物联与集成电路</td><td class="muted">新一代信息技术</td><td class="n">198</td><td class="n">199</td><td class="n">4</td><td class="n">10.5%</td><td class="n">39.4%</td><td>—</td></tr>
+    <tr><td>生物医药与医疗器械</td><td class="muted">现代消费与健康</td><td class="n">18</td><td class="n">25</td><td class="n">3</td><td class="n">1.0%</td><td class="n">55.6%</td><td><span class="pill warn">供给缺口</span></td></tr>
+    <tr><td>新能源汽车与船舶海工</td><td class="muted">高端装备</td><td class="n">16</td><td class="n">17</td><td class="n">2</td><td class="n">0.8%</td><td class="n">100.0%</td><td><span class="pill warn">供给缺口</span></td></tr>
+    <tr><td>工业母机与机器人</td><td class="muted">高端装备</td><td class="n">9</td><td class="n">9</td><td class="n">2</td><td class="n">0.5%</td><td class="n">44.4%</td><td><span class="pill warn">供给缺口</span></td></tr>
+    <tr><td>现代纺织服装与智能家居</td><td class="muted">现代消费与健康</td><td class="n">6</td><td class="n">6</td><td class="n">2</td><td class="n">0.3%</td><td class="n">0.0%</td><td><span class="pill warn">供给缺口</span></td></tr>
+    <tr><td>低空经济与商业航天</td><td class="muted">高端装备</td><td class="n">3</td><td class="n">5</td><td class="n">1</td><td class="n">0.2%</td><td class="n muted">样本不足</td><td><span class="pill danger">样本不足 · 缺口</span></td></tr>
+  </tbody>
+</table>
+
+<p class="small">
+  缺口判定规则：供给密度低于 5%，且该赛道在省级政策文件中被点名，或有政务示范项目记录。
+  样本不足指主赛道模型少于 5 个，此时不计算占比类指标。
+  开源模型数量少不等于该领域人工智能应用少，闭源部署不在本次监测范围内。
+</p>
+
+<h2>五、24 项指标可测情况</h2>
+
+<div class="grid24">
+  <div class="cell none"><b>1</b>框架</div>
+  <div class="cell none"><b>2</b>架构</div>
+  <div class="cell has"><b>3</b>芯片</div>
+  <div class="cell none"><b>4</b>算力</div>
+  <div class="cell has"><b>5</b>数据集</div>
+  <div class="cell none"><b>6</b>人才</div>
+  <div class="cell has"><b>7</b>团队</div>
+  <div class="cell none"><b>8</b>语言</div>
+  <div class="cell none"><b>9</b>推理</div>
+  <div class="cell has"><b>10</b>跨模态</div>
+  <div class="cell none"><b>11</b>生成</div>
+  <div class="cell has"><b>12</b>综合</div>
+  <div class="cell has"><b>13</b>数据安全</div>
+  <div class="cell none"><b>14</b>内容安全</div>
+  <div class="cell has"><b>15</b>模型安全</div>
+  <div class="cell has"><b>16</b>社区活跃</div>
+  <div class="cell has"><b>17</b>代码开放</div>
+  <div class="cell has"><b>18</b>工具链</div>
+  <div class="cell has"><b>19</b>开发者</div>
+  <div class="cell none"><b>20</b>应用企业</div>
+  <div class="cell has"><b>21</b>衍生模型</div>
+  <div class="cell has"><b>22</b>使用成本</div>
+  <div class="cell has"><b>23</b>平台能力</div>
+  <div class="cell has"><b>24</b>插件增强</div>
+</div>
+<p class="legend">
+  <i class="l1"></i>纳入监测（15 项：直测 5 + 代理 10）
+  <i class="l3"></i>研究边界外（9 项，不计分）
+</p>
+
+<table style="margin-top:12px">
+  <thead><tr><th class="n" style="width:6%">序号</th><th style="width:22%">指标</th><th style="width:10%">属性</th>
+  <th style="width:12%">数据来源</th><th class="n" style="width:12%">可算分主体</th><th>本期状态</th></tr></thead>
+  <tbody>
+    <tr><td class="n">3</td><td>适配国产芯片</td><td class="muted">增强型</td><td>代理</td><td class="n">6/10</td><td>已取得</td></tr>
+    <tr><td class="n">5</td><td>高质量数据集</td><td class="muted">发展型</td><td>直测</td><td class="n">10/10</td><td>已取得</td></tr>
+    <tr><td class="n">7</td><td>大模型团队规模</td><td class="muted">发展型</td><td>代理</td><td class="n">8/10</td><td>已取得</td></tr>
+    <tr><td class="n">10</td><td>跨模态能力</td><td class="muted">发展型</td><td>代理</td><td class="n">10/10</td><td>已取得</td></tr>
+    <tr><td class="n">12</td><td>综合能力</td><td class="muted">发展型</td><td>代理</td><td class="n">10/10</td><td>已取得</td></tr>
+    <tr><td class="n">13</td><td>数据安全</td><td class="muted">底线型</td><td>代理</td><td class="n">8/10</td><td>已取得</td></tr>
+    <tr><td class="n">15</td><td>模型安全</td><td class="muted">底线型</td><td>代理</td><td class="n">8/10</td><td>已取得</td></tr>
+    <tr><td class="n">16</td><td>模型社区活跃度</td><td class="muted">发展型</td><td>直测</td><td class="n">10/10</td><td>已取得</td></tr>
+    <tr><td class="n">17</td><td>模型代码开放</td><td class="muted">发展型</td><td>代理</td><td class="n">7/10</td><td>已取得</td></tr>
+    <tr><td class="n">18</td><td>工具全链条开放</td><td class="muted">增强型</td><td>代理</td><td class="n">10/10</td><td>已取得</td></tr>
+    <tr><td class="n">19</td><td>模型开发者数量</td><td class="muted">发展型</td><td>直测</td><td class="n">8/10</td><td>已取得</td></tr>
+    <tr><td class="n">21</td><td>衍生行业模型数</td><td class="muted">增强型</td><td>直测</td><td class="n">5/10</td><td>已取得</td></tr>
+    <tr><td class="n">22</td><td>模型使用成本</td><td class="muted">发展型</td><td>代理</td><td class="n">7/10</td><td>已取得</td></tr>
+    <tr><td class="n">23</td><td>模型平台能力</td><td class="muted">发展型</td><td>直测</td><td class="n">6/10</td><td>已取得</td></tr>
+    <tr><td class="n">24</td><td>模型插件增强</td><td class="muted">发展型</td><td>代理</td><td class="n">6/10</td><td>已取得</td></tr>
+  </tbody>
+</table>
+
+<p class="small">
+  "代理"指用开源可见的行为特征间接反映原指标，含义比原指标窄，报告中需与直测指标分开陈述。
+  直测 5 项与代理 10 项等权汇总为三维度得分，研究边界外指标不参与计算。
+</p>
+
+<details class="small" style="margin-top:12px">
+  <summary style="cursor:pointer; font-weight:600">研究边界外指标（9 项）</summary>
+  <p style="margin:8px 0">以下 9 项不属于公开开源数据可测范围：5 项需课题组按公开技术报告与榜单人工填报，
+  3 项需政务数据补充，1 项数据源本身不提供。本期只列示缺口，不计入得分。</p>
+  <table>
+    <thead><tr><th class="n" style="width:6%">序号</th><th style="width:28%">指标</th><th style="width:12%">属性</th><th>本期处理方式</th></tr></thead>
+    <tbody>
+      <tr><td class="n">1</td><td>人工智能开源框架</td><td class="muted">增强型</td><td class="muted">需课题组按公开技术资料人工填报</td></tr>
+      <tr><td class="n">2</td><td>计算架构</td><td class="muted">增强型</td><td class="muted">需课题组按公开技术资料人工填报</td></tr>
+      <tr><td class="n">4</td><td>智能算力资源</td><td class="muted">发展型</td><td class="muted">需政务开放数据</td></tr>
+      <tr><td class="n">6</td><td>尖端人才数量</td><td class="muted">发展型</td><td class="muted">公开社区指数不提供开发者层数据</td></tr>
+      <tr><td class="n">8</td><td>语言能力</td><td class="muted">发展型</td><td class="muted">需人工导入公开榜单成绩</td></tr>
+      <tr><td class="n">9</td><td>推理能力</td><td class="muted">发展型</td><td class="muted">需人工导入公开榜单成绩</td></tr>
+      <tr><td class="n">11</td><td>生成能力</td><td class="muted">发展型</td><td class="muted">需人工导入公开榜单成绩</td></tr>
+      <tr><td class="n">14</td><td>内容安全</td><td class="muted">底线型</td><td class="muted">需政务备案数据</td></tr>
+      <tr><td class="n">20</td><td>模型应用企业数</td><td class="muted">发展型</td><td class="muted">需政务开放数据</td></tr>
+    </tbody>
+  </table>
+</details>
+
+<h2>六、数据来源与质量控制</h2>
+
+<table>
+  <thead><tr><th style="width:26%">来源</th><th style="width:24%">采集内容</th><th>本期规模与质量</th></tr></thead>
+  <tbody>
+    <tr><td>魔搭社区</td><td>模型、数据集</td><td>模型 2045 个、数据集 188 个；列表与总数完全一致，无截断</td></tr>
+    <tr><td>Hugging Face</td><td>模型、数据集、空间应用</td><td>模型 957 个、数据集 380 个、空间应用 54 个；含 403 份模型说明文档</td></tr>
+    <tr><td>GitHub</td><td>公开代码仓库</td><td>521 个仓库，其中星标不少于 50 的 143 个取到完整说明与近三个月提交记录</td></tr>
+    <tr><td>开放社区指数</td><td>项目活跃度、参与人数</td><td>143 个仓库中 128 个取得指数值，其余尚未被该指数收录，如实标记未收录而非补零</td></tr>
+  </tbody>
+</table>
+
+<p style="margin-top:14px">
+  <span class="pill ok">质量校验</span>
+  11 项通过、0 项提示、0 项未通过。校验覆盖：账号采集完整性、记录唯一性、数值非负、
+  时间逻辑、得分区间、指标适用性、空值处理、词表合规、基准模型抽检。
+</p>
+<p class="small">
+  6 个 GitHub 派生仓库的更新时间继承自上游、早于创建时间，属代码托管平台的正常现象，已从校验项中排除。
+  所有原始响应与说明文档原文均已留存，测算过程可复算、可审计；已归档 14 张数据表与原始采集包，
+  并验证删除中间数据后可由归档完整重建，结果一致。
+</p>
+
+<h2>七、需要请示或确认的事项</h2>
+
+<div class="ask">
+  <div class="q">1. 模型能力类指标的填报方式</div>
+  <p>24 项指标中"语言能力""推理能力""生成能力"以及"人工智能开源框架""计算架构"共 5 项，
+  公开开源数据无法测得。请课题组明确：是由课题组按统一口径从公开技术报告与榜单中填报，
+  还是本期在报告中直接标注"暂无公开数据"。</p>
+</div>
+
+<div class="ask">
+  <div class="q">2. 研究边界外指标的呈现方式</div>
+  <p>本期已收口为纯开源生态监测，9 项边界外指标只在指标页的折叠说明区列出，不参与得分。
+  请示汇报时是否需要单列一节说明这 9 项的数据缺口，还是只在附录标注即可。</p>
+</div>
+
+<h2>八、本期完成情况与后续安排</h2>
+
+<h3>已完成</h3>
+<ol class="plain">
+  <li>10 家开源主体的名单核定与产业分类，覆盖 4 大万亿产业群与 15+1 特色集群</li>
+  <li>30 个平台账号的证据核验，全部确认</li>
+  <li>10 家主体的公开数据采集，含模型、数据集、代码仓库三类资产，共 4145 条记录</li>
+  <li>24 项指标首期测算：15 项纳入监测，三维度得分已产出</li>
+  <li>2693 条赛道标注的判定与人工确认，其中垂直赛道候选 377 条经逐组复核，确认 376 条、驳回 1 条，待确认归零</li>
+  <li>数据质量校验 11 项全部通过，成果完成归档并验证可完整重建</li>
+</ol>
+
+<h3>尚未完成</h3>
+<ol class="plain">
+  <li>5 项人工填报指标（待课题组提供数据）</li>
+  <li>跨月趋势对比（当前仅一个观察断面，需按月复跑后形成序列）</li>
+</ol>
+
+<footer>
+  数据断面 2026 年 11 月 25 日 ｜ 采样完成于 2026 年 11 月 26 日 ｜
+  监测平台：魔搭社区、Hugging Face、GitHub、开放社区指数 ｜
+  本报告所有数字均来自实际采集存档，未取得的数据一律标注"暂无"而非以零代替。
+</footer>
+
+</div>
+</body>
+</html>

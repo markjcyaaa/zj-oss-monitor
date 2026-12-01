@@ -1,0 +1,72 @@
+/* 设计变量：颜色、字号、间距、圆角、阴影（spec 13.3） */
+:root {
+  --bg-page: #F6F7F9;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F0F2F5;
+  --border: #C9CFD8;
+  --border-subtle: #E4E7EC;
+  --text-1: #1B2330;
+  --text-2: #556070;
+  --text-3: #636D7D;
+  --accent: #1F4E8C;
+  --accent-bg: #EAF1FA;
+
+  --warn-fg: #7A4F00;
+  --warn-bg: #FFF4D6;
+  --danger-fg: #9B2C2C;
+  --danger-bg: #FDECEC;
+  --ok-fg: #1E6B4A;
+  --ok-bg: #E6F4EC;
+  --info-fg: #1F4E8C;
+  --info-bg: #EAF1FA;
+
+  /* 赛道色：色相对应四大产业群 */
+  --it-1: #1F4E8C;
+  --it-2: #3F7FD0;
+  --equip-1: #0B6E66;
+  --equip-2: #1F9488;
+  --equip-3: #5E8F1F;
+  --health-1: #8A3A88;
+  --health-2: #B8559F;
+  --chem-1: #B3540E;
+  --none: #7B8494;
+
+  /* 连续色阶 */
+  --seq-1: #EEF3FA;
+  --seq-2: #C9DAF0;
+  --seq-3: #93B7E2;
+  --seq-4: #3F74B5;
+  --seq-5: #1F4E8C;
+
+  /* 字体 */
+  --font-sans: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", "Cascadia Mono", Consolas, "Noto Sans Mono CJK SC", monospace;
+
+  /* 字号 / 行高 */
+  --fs-display: 28px;
+  --lh-display: 36px;
+  --fs-h1: 20px;
+  --lh-h1: 28px;
+  --fs-h2: 16px;
+  --lh-h2: 24px;
+  --fs-body: 14px;
+  --lh-body: 22px;
+  --fs-small: 12px;
+  --lh-small: 18px;
+
+  /* 间距（4 的倍数） */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* 圆角 */
+  --radius-card: 6px;
+  --radius-tag: 4px;
+
+  /* 浮层阴影（其他层级只用 1px 边框与底色） */
+  --shadow-popover: 0 4px 16px rgba(27, 35, 48, 0.12);
+  --transition-fast: 120ms;
+}

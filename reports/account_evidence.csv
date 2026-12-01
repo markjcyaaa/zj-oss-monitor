@@ -1,0 +1,31 @@
+﻿entity_name,platform,account_id,evidence_type,evidence_url,note
+阿里云(达摩院/通义),modelscope,Qwen,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+阿里云(达摩院/通义),modelscope,damo,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+阿里云(达摩院/通义),modelscope,iic,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+阿里云(达摩院/通义),huggingface,Qwen,,,外链: https://apply.workable.com/huggingface/; https://chat.qwen.ai/; https://github.com/QwenLM; https://qwen.ai/
+阿里云(达摩院/通义),github,QwenLM,,,error: [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1081)
+阿里云(达摩院/通义),github,modelscope,,,
+深度求索(DeepSeek),modelscope,deepseek-ai,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+深度求索(DeepSeek),huggingface,deepseek-ai,,,外链: https://apply.workable.com/huggingface/; https://github.com/deepseek-ai; https://www.deepseek.com/
+深度求索(DeepSeek),github,deepseek-ai,,,
+蚂蚁集团(含百灵/医疗),modelscope,inclusionAI,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+蚂蚁集团(含百灵/医疗),modelscope,MedAIBase,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+蚂蚁集团(含百灵/医疗),huggingface,inclusionAI,,,外链: https://apply.workable.com/huggingface/; https://github.com/inclusionAI; https://openrouter.ai/; https://ospo-insights.oss-cn-hangzhou.aliyuncs.com/hf_iai.gif; https://zenmux.ai/
+蚂蚁集团(含百灵/医疗),github,inclusionAI,,,
+群核科技(酷家乐),modelscope,manycore-research,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+群核科技(酷家乐),huggingface,manycore-research,,,外链: https://apply.workable.com/huggingface/; https://github.com/manycore-research; https://hf.co/collections/manycore-research/spatialcrafter; https://manycoretech.com
+群核科技(酷家乐),github,manycore-research,,,
+之江实验室,modelscope,GeoGPT,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+之江实验室,huggingface,GeoGPT-Research-Project,,,外链: https://apply.workable.com/huggingface/; https://geogpt.zero2x.org/; https://github.com/GeoGPT-Research-Project
+之江实验室,github,GeoGPT-Research-Project,,,
+宇树科技(Unitree),huggingface,unitreerobotics,,,外链: https://apply.workable.com/huggingface/; https://github.com/unitreerobotics; https://hf.co/collections/unitreerobotics/unifolm-g1-brainco-dataset; https://hf.co/collections/unitreerobotics/unifolm-g1-dex1-dataset; https://www.unitree.com/
+宇树科技(Unitree),github,unitreerobotics,,,
+云深处科技(DEEP Robotics),huggingface,deeproboticslab,,,外链: https://apply.workable.com/huggingface/; https://cn.linkedin.com/company/deep-robotics; https://developer.deeprobotics.cn/; https://github.com/DeepRoboticsLab; https://linkedin.com/company/deep-robotics
+云深处科技(DEEP Robotics),github,DeepRoboticsLab,,,
+西湖大学(原发杰团队等),huggingface,westlake-repl,,,外链: https://apply.workable.com/huggingface/; https://fajieyuan.github.io/; https://github.com/westlake-repl
+西湖大学(原发杰团队等),github,westlake-repl,,,
+浙江大学(ZJUNLP/REAL等),modelscope,zjunlp,,,页面可达; 外链: https://github.com/modelscope; https://space.bilibili.com/1069874770; https://www.douyin.com/user/MS4wLjABAAAAhMxg_XU_ZZcQROsfjhJkrMoRiW8BxuTlt-usqzBLLp5Xc_-hCNI2N-1lz-mv0VE4; https://www.xiaohongshu.com/user/profile/6383f0d6000000001f01a09b; https://www.zhihu.com/people/modelscope
+浙江大学(ZJUNLP/REAL等),huggingface,zjunlp,,,外链: http://zjukg.org; https://apply.workable.com/huggingface/; https://github.com/zjunlp; https://hf.co/collections/zjunlp/labvla
+浙江大学(ZJUNLP/REAL等),github,zjunlp,,,
+浙江大学(ZJUNLP/REAL等),github,ZJU-LLMs,,,
+同花顺,github,Hithink-Research,,,

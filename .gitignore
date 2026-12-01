@@ -1,0 +1,36 @@
+# 密钥与本地环境
+.env
+config/secrets.yaml
+config/*secret*
+config/*密钥*
+config/*token*
+
+# 原始采集层与大文件
+data/raw/
+data/readme/
+data/snapshots/
+data/gov_filings/
+data/supplement_*/
+data/*.duckdb
+data/*.duckdb.tmp
+data/*.duckdb.wal
+
+# 前端依赖与构建产物
+web/node_modules/
+web/dist/
+
+# 临时与缓存
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+.screenshots/
+reports/*.log
+_patch_*.py
+_run_*.py
+_fetch_*.py
+_chk.py
+_tokchk.py
+_apitest.py
+_od_collect.py
+_tmp_*

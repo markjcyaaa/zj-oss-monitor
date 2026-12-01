@@ -1,0 +1,215 @@
+{
+ "snapshot_id": "2026-11-25",
+ "scores": [
+  {
+   "entity_id": "alibaba_qwen",
+   "dim1": "产业链自主可控",
+   "score": 64.8,
+   "n_used": 3,
+   "n_total": 7
+  },
+  {
+   "entity_id": "alibaba_qwen",
+   "dim1": "创新生态成熟度",
+   "score": 68.3,
+   "n_used": 8,
+   "n_total": 9
+  },
+  {
+   "entity_id": "alibaba_qwen",
+   "dim1": "技术创新能力",
+   "score": 69.4,
+   "n_used": 4,
+   "n_total": 8
+  },
+  {
+   "entity_id": "antgroup",
+   "dim1": "产业链自主可控",
+   "score": 61.6,
+   "n_used": 3,
+   "n_total": 7
+  },
+  {
+   "entity_id": "antgroup",
+   "dim1": "创新生态成熟度",
+   "score": 54.2,
+   "n_used": 8,
+   "n_total": 9
+  },
+  {
+   "entity_id": "antgroup",
+   "dim1": "技术创新能力",
+   "score": 83.0,
+   "n_used": 4,
+   "n_total": 8
+  },
+  {
+   "entity_id": "deeprobotics",
+   "dim1": "产业链自主可控",
+   "score": null,
+   "n_used": 2,
+   "n_total": 7
+  },
+  {
+   "entity_id": "deeprobotics",
+   "dim1": "创新生态成熟度",
+   "score": 19.2,
+   "n_used": 3,
+   "n_total": 9
+  },
+  {
+   "entity_id": "deeprobotics",
+   "dim1": "技术创新能力",
+   "score": null,
+   "n_used": 2,
+   "n_total": 8
+  },
+  {
+   "entity_id": "deepseek",
+   "dim1": "产业链自主可控",
+   "score": 34.2,
+   "n_used": 3,
+   "n_total": 7
+  },
+  {
+   "entity_id": "deepseek",
+   "dim1": "创新生态成熟度",
+   "score": 57.4,
+   "n_used": 8,
+   "n_total": 9
+  },
+  {
+   "entity_id": "deepseek",
+   "dim1": "技术创新能力",
+   "score": 67.1,
+   "n_used": 4,
+   "n_total": 8
+  },
+  {
+   "entity_id": "hithink",
+   "dim1": "产业链自主可控",
+   "score": null,
+   "n_used": 1,
+   "n_total": 7
+  },
+  {
+   "entity_id": "hithink",
+   "dim1": "创新生态成熟度",
+   "score": null,
+   "n_used": 2,
+   "n_total": 9
+  },
+  {
+   "entity_id": "hithink",
+   "dim1": "技术创新能力",
+   "score": null,
+   "n_used": 2,
+   "n_total": 8
+  },
+  {
+   "entity_id": "manycore",
+   "dim1": "产业链自主可控",
+   "score": 20.8,
+   "n_used": 3,
+   "n_total": 7
+  },
+  {
+   "entity_id": "manycore",
+   "dim1": "创新生态成熟度",
+   "score": 8.9,
+   "n_used": 7,
+   "n_total": 9
+  },
+  {
+   "entity_id": "manycore",
+   "dim1": "技术创新能力",
+   "score": 66.1,
+   "n_used": 4,
+   "n_total": 8
+  },
+  {
+   "entity_id": "unitree",
+   "dim1": "产业链自主可控",
+   "score": null,
+   "n_used": 2,
+   "n_total": 7
+  },
+  {
+   "entity_id": "unitree",
+   "dim1": "创新生态成熟度",
+   "score": 42.0,
+   "n_used": 5,
+   "n_total": 9
+  },
+  {
+   "entity_id": "unitree",
+   "dim1": "技术创新能力",
+   "score": 47.5,
+   "n_used": 4,
+   "n_total": 8
+  },
+  {
+   "entity_id": "westlake",
+   "dim1": "产业链自主可控",
+   "score": null,
+   "n_used": 2,
+   "n_total": 7
+  },
+  {
+   "entity_id": "westlake",
+   "dim1": "创新生态成熟度",
+   "score": 31.8,
+   "n_used": 6,
+   "n_total": 9
+  },
+  {
+   "entity_id": "westlake",
+   "dim1": "技术创新能力",
+   "score": 46.7,
+   "n_used": 4,
+   "n_total": 8
+  },
+  {
+   "entity_id": "zhejiang_lab",
+   "dim1": "产业链自主可控",
+   "score": null,
+   "n_used": 2,
+   "n_total": 7
+  },
+  {
+   "entity_id": "zhejiang_lab",
+   "dim1": "创新生态成熟度",
+   "score": 26.2,
+   "n_used": 4,
+   "n_total": 9
+  },
+  {
+   "entity_id": "zhejiang_lab",
+   "dim1": "技术创新能力",
+   "score": 53.1,
+   "n_used": 4,
+   "n_total": 8
+  },
+  {
+   "entity_id": "zju",
+   "dim1": "产业链自主可控",
+   "score": 52.5,
+   "n_used": 3,
+   "n_total": 7
+  },
+  {
+   "entity_id": "zju",
+   "dim1": "创新生态成熟度",
+   "score": 35.5,
+   "n_used": 8,
+   "n_total": 9
+  },
+  {
+   "entity_id": "zju",
+   "dim1": "技术创新能力",
+   "score": 62.6,
+   "n_used": 4,
+   "n_total": 8
+  }
+ ]
+}

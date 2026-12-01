@@ -1,0 +1,122 @@
+/* 集中文案（spec 13.14：界面只做中文） */
+
+export const zh = {
+  appTitle: '浙江省大模型开源生态监测',
+  appSubtitle: '2026 断面',
+  nav: {
+    overview: '总览',
+    entities: '主体对比',
+    sectors: '赛道供给',
+    metrics24: '24 项指标',
+    assets: '资产明细',
+    compare: '断面对比',
+    quality: '数据质量',
+  },
+  common: {
+    snapshot: '断面',
+    exportCsv: '导出 CSV',
+    exportImage: '导出图片',
+    viewData: '查看数据',
+    retry: '重试',
+    loading: '加载中…',
+    clearFilters: '清除筛选',
+    total: '共',
+    rows: '行',
+    page: '页',
+    prev: '上一页',
+    next: '下一页',
+    missing: '—',
+    notApplicable: '不适用',
+    unavailable: '可测项不足',
+    notInDimScore: '不计入维度得分',
+    sampleShort: '样本不足',
+    gap: '供给缺口',
+    all: '全部',
+    noData: '暂无数据',
+    copy: '复制',
+    copied: '已复制',
+    close: '关闭',
+  },
+  status: {
+    scored: '直测',
+    proxy: '代理',
+    external: '外挂',
+    manual: '人工',
+    missing: '缺失',
+  },
+  statusShort: {
+    scored: '直测',
+    proxy: '代理',
+    missing: '缺失',
+  },
+  scale: {
+    share: '占比',
+    rank: '名次',
+    rankHint: '名单变化会使分数变化',
+  },
+  review: {
+    auto: '自动',
+    confirmed: '已确认',
+    pending: '待确认',
+    rejected: '已驳回',
+  },
+  dims: {
+    产业链自主可控: '产业链自主可控',
+    技术创新能力: '技术创新能力',
+    创新生态成熟度: '创新生态成熟度',
+  } as Record<string, string>,
+  dimHints: {
+    技术创新能力:
+      '本维度可测项多为代理指标（模态覆盖、迭代活跃等），不代表模型能力高低。',
+  } as Record<string, string>,
+  notes: {
+    scope:
+      '本看板监测公开开源社区（魔搭、Hugging Face、GitHub）。榜单成绩、备案公告、衍生模型抽样为公开来源的补充参照，不计入得分。',
+    rankScale: '在本期纳入的主体范围内比较得出。',
+    sectorBottom:
+      '开源模型数量少不等于该领域 AI 应用少。闭源部署不在本库监测范围内。',
+    compareNameChange: '两个断面的主体名单不同，名次类得分不可直接比较。',
+    compareRank: '名次类得分受名单影响',
+    noAlerts: '本断面无提示项',
+    qaFail: '本断面未通过质量校验，数据仅供调试，不可引用。',
+    pendingSectors: (n: number) => `有 ${n} 个资产的赛道标签待人工确认，暂计入未分类。`,
+    delay: (n: number) => `晚 ${n} 天`,
+    noOpenAssets: '未监测到公开开源资产',
+    outOfScopeTitle: '研究边界外指标',
+    outOfScopeDesc:
+      '以下 5 项不属于公开开源数据可测范围：需课题组按公开技术报告人工填报或需政务数据补充。本期不参与维度得分计算。',
+  },
+  entity: {
+    title: '主体名',
+    cluster: '所属集群',
+    filing: '备案号',
+    accounts: '平台账号',
+    scoreCards: '三维度得分',
+    tabs: {
+      metrics: '24 项指标',
+      assets: '资产',
+      repos: '仓库健康',
+    },
+  },
+  provenance: {
+    title: '得分依据',
+    definition: '定义',
+    raw: '原始值与分母',
+    ref: '参比主体数或适用资产数',
+    fields: '所用字段与平台',
+    none: '接口未返回该段说明。',
+  },
+  empty: {
+    title: '没有符合条件的记录',
+    desc: '调整筛选条件后重试。',
+  },
+  error: {
+    title: '数据加载失败',
+    desc: '本地数据文件缺失或读取失败，请检查 data 目录是否完整。',
+  },
+  chart: {
+    source: '数据来源：魔搭、Hugging Face、GitHub、OpenDigger',
+    snapshot: '断面',
+    n: 'n',
+  },
+} as const
