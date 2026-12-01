@@ -59,9 +59,9 @@ def overview(snapshot: str | None = None):
     downloads = q(f"""SELECT platform, sum(downloads) AS value,
                       first(downloads_window) AS window
                       FROM fact_asset WHERE snapshot_id='{snap}' AND downloads IS NOT NULL
-                      GROUP BY platform""")
+                      GROUP BY platform ORDER BY platform""")
     likes = q(f"""SELECT platform, sum(likes) AS value FROM fact_asset
-                 WHERE snapshot_id='{snap}' AND likes IS NOT NULL GROUP BY platform""")
+                 WHERE snapshot_id='{snap}' AND likes IS NOT NULL GROUP BY platform ORDER BY platform""")
     metric_status = q(f"""SELECT status, count(*) AS n FROM metric_entity
                          WHERE snapshot_id='{snap}' GROUP BY status""")
     pending = q(f"""SELECT count(*) AS c FROM fact_asset_sector
@@ -103,6 +103,7 @@ def entities(snapshot: str | None = None):
         LEFT JOIN recent r USING (entity_id)
         LEFT JOIN scores s USING (entity_id)
         WHERE m.entity_id IS NOT NULL OR d.entity_id IS NOT NULL OR rp.entity_id IS NOT NULL
+        ORDER BY e.rowid
     """)
     grouped = {}
     for r in rows:
@@ -132,7 +133,7 @@ def entity_detail(entity_id: str, snapshot: str | None = None):
                    derivative_count, quality_flag, updated_at
                    FROM fact_asset WHERE snapshot_id='{snap}' AND entity_id=?
                    ORDER BY downloads DESC NULLS LAST""", [entity_id])
-    repos = q(f"SELECT * FROM fact_repo_health WHERE snapshot_id='{snap}' AND entity_id=?", [entity_id])
+    repos = q(f"SELECT * FROM fact_repo_health WHERE snapshot_id='{snap}' AND entity_id=? ORDER BY repo", [entity_id])
     gov = q(f"SELECT * FROM fact_gov WHERE snapshot_id='{snap}' AND entity_id=?", [entity_id])
     scores = q(f"SELECT * FROM score_entity WHERE snapshot_id='{snap}' AND entity_id=?", [entity_id])
     benchmarks = q(f"""SELECT * FROM fact_benchmark WHERE snapshot_id='{snap}' AND entity_id=?
@@ -259,7 +260,8 @@ def quality(snapshot: str | None = None):
                        sum(CASE WHEN http_status=200 THEN 1 ELSE 0 END) AS ok,
                        sum(CASE WHEN http_status>=400 OR http_status=0 THEN 1 ELSE 0 END) AS fail,
                        sum(attempts) AS attempts
-                       FROM fetch_log WHERE snapshot_id='{snap}' GROUP BY platform""")
+                       FROM fetch_log WHERE snapshot_id='{snap}' GROUP BY platform
+                       ORDER BY platform""")
     failures = q(f"""SELECT platform, url, http_status, error FROM fetch_log
                     WHERE snapshot_id='{snap}' AND (http_status>=400 OR http_status IS NULL)
                     LIMIT 100""")
